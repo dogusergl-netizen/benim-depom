@@ -1,0 +1,7 @@
+{
+  "name": "Remix: DoğanAİ",
+  "description": "Gelişmiş, sınırsız ve ücretsiz yapay zeka asistanı. Görsel oluşturma, dosya analizi ve sesli sohbet özellikleriyle.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}

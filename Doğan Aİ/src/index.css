@@ -1,0 +1,158 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", sans-serif;
+  --font-serif: "Playfair Display", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  body {
+    @apply font-sans antialiased selection:bg-indigo-500/30 transition-colors duration-700;
+  }
+}
+
+/* Atmospheric Backgrounds */
+.bg-mesh-dark {
+  background: 
+    radial-gradient(circle at 0% 0%, rgba(79, 70, 229, 0.15) 0%, transparent 50%),
+    radial-gradient(circle at 100% 100%, rgba(168, 85, 247, 0.15) 0%, transparent 50%),
+    radial-gradient(circle at 50% 50%, rgba(30, 27, 75, 1) 0%, rgba(9, 9, 11, 1) 100%);
+}
+
+.bg-mesh-light {
+  background: 
+    radial-gradient(circle at 0% 0%, rgba(79, 70, 229, 0.05) 0%, transparent 50%),
+    radial-gradient(circle at 100% 100%, rgba(168, 85, 247, 0.05) 0%, transparent 50%),
+    radial-gradient(circle at 50% 50%, rgba(248, 250, 252, 1) 0%, rgba(241, 245, 249, 1) 100%);
+}
+
+.bg-mesh-vibrant {
+  background: 
+    radial-gradient(circle at 0% 0%, #ff0080 0%, transparent 50%),
+    radial-gradient(circle at 100% 100%, #7928ca 0%, transparent 50%),
+    radial-gradient(circle at 50% 50%, #4f46e5 0%, #000000 100%);
+}
+
+/* Sophisticated Glassmorphism */
+.glass-panel-dark {
+  @apply backdrop-blur-2xl border border-white/10 bg-zinc-900/40 shadow-[0_8px_32px_0_rgba(0,0,0,0.3)];
+}
+
+.glass-panel-light {
+  @apply backdrop-blur-2xl border border-black/5 bg-white/60 shadow-[0_8px_32px_0_rgba(0,0,0,0.05)];
+}
+
+.glass-panel-vibrant {
+  @apply backdrop-blur-3xl border border-white/20 bg-white/10 shadow-[0_20px_50px_rgba(79,70,229,0.3)];
+}
+
+.glass-input-dark {
+  @apply backdrop-blur-md border border-white/10 bg-white/5 focus-within:border-indigo-500/50 transition-all duration-300;
+}
+
+.glass-input-light {
+  @apply backdrop-blur-md border border-black/10 bg-black/5 focus-within:border-indigo-500/50 transition-all duration-300;
+}
+
+.glass-input-vibrant {
+  @apply backdrop-blur-xl border border-white/30 bg-white/10 focus-within:border-pink-500/70 transition-all duration-300;
+}
+
+/* Typography & Content */
+.text-vibrant-gradient {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-pink-500 via-purple-500 to-indigo-500 font-black;
+}
+
+.text-glow {
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+.vibrant .text-glow {
+  text-shadow: 0 0 15px rgba(236, 72, 153, 0.8);
+}
+
+.markdown-body {
+  @apply text-[16px] leading-relaxed tracking-wide;
+}
+
+.vibrant .markdown-body {
+  @apply text-[18px] font-medium;
+}
+
+.markdown-body p {
+  @apply mb-4 last:mb-0;
+}
+
+.vibrant .markdown-body p {
+  @apply text-white/90 drop-shadow-sm;
+}
+
+.markdown-body h1, .markdown-body h2, .markdown-body h3 {
+  @apply font-display font-bold mb-3 mt-6 text-inherit tracking-tight;
+}
+
+.vibrant .markdown-body h1, .vibrant .markdown-body h2, .vibrant .markdown-body h3 {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-pink-500 via-purple-500 to-indigo-500 font-black text-3xl;
+}
+
+.markdown-body code {
+  @apply font-mono bg-indigo-500/10 px-1.5 py-0.5 rounded text-indigo-400 text-[13px];
+}
+
+.vibrant .markdown-body code {
+  @apply bg-pink-500/20 text-pink-300;
+}
+
+.markdown-body pre {
+  @apply font-mono bg-zinc-950/90 text-zinc-100 p-5 rounded-2xl my-5 overflow-x-auto border border-white/5 shadow-2xl;
+}
+
+.vibrant .markdown-body pre {
+  @apply border-pink-500/30 bg-black/80;
+}
+
+.markdown-body ul, .markdown-body ol {
+  @apply mb-4 ml-6 space-y-2;
+}
+
+.markdown-body ul {
+  @apply list-disc;
+}
+
+.markdown-body ol {
+  @apply list-decimal;
+}
+
+/* Animations */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply rounded-full transition-colors;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  @apply bg-white/10 hover:bg-white/20;
+}
+
+.light ::-webkit-scrollbar-thumb {
+  @apply bg-black/10 hover:bg-black/20;
+}
